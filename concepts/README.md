@@ -15,6 +15,18 @@ CS 기초, 프로그래밍 언어, 아키텍처, 네트워크, 데이터베이�
 - [💡 핵심 알고리즘 (탐색 · 정렬 · 그래프 · 최적화)](./algorithms.md) — 이진 탐색, 정렬, BFS/DFS, Dijkstra/`A*`, DP·그리디 핵심 개념 정리
 - [💡 GitHub (원격 저장소 호스팅 및 협업 플랫폼)](./github.md) — Git vs GitHub, Repository/Fork/Issue/PR/GitHub Actions 협업 구조 정리
 - [💡 디자인 패턴 (Design Patterns) & SOLID 원칙](./design-patterns.md) — SOLID 원칙 및 생성·구조·행동 대표 패턴(Singleton, Factory, Observer, State, Strategy, Object Pool) 정리
+- [💡 TCP (Transmission Control Protocol)](./tcp.md) — 연결 수립/종료, 세그먼트, 흐름/혼잡/오류 제어, Window Scaling/SACK, 엔디안 프레이밍 및 보안 취약점
+- [💡 UDP & TCP vs UDP 비교](./udp-and-tcp-comparison.md) — 데이터그램 구조, RUDP 신뢰성 보완 및 TCP vs UDP 5대 핵심 차이점
+- [💡 IP (Internet Protocol) & 네트워크 보조/보안 프로토콜](./ip-and-network-protocols.md) — IPv4/IPv6, MTU·단편화, 라우팅·NAT 및 TLS, ARP, DNS, DHCP 정리
+- [💡 소켓 프로그래밍 (BSD Socket & Winsock)](./socket-programming.md) — BSD Socket vs Winsock, 디스크립터/핸들, 주소·엔디안 변환 및 TCP/UDP 소켓 흐름
+- [💡 서버 프로그래밍 언어 비교](./server-programming-languages.md) — C/C++, C#, JS/TS, Java/Kotlin/Scala, Erlang/Elixir의 런타임·동시성·서버 적합성 비교
+- [💡 멀티스레드 & 동기화 (TLS · 동기화 객체 · 샤딩 · Fiber)](./multithreading-and-synchronization.md) — TLS, Mutex/Spinlock/Semaphore/Condition Variable/Barrier, Future·Coroutine·Channel, 샤딩과 파이버
+- [💡 데이터 직렬화 (JSON · Protobuf · XML · YAML · TOML)](./serialization.md) — 텍스트 vs 바이너리 직렬화, 스키마 진화 및 게임 패킷·설정 파일 선택 기준
+- [💡 서버 프로그래밍 기법 (덤프 분석 · 함수형 · 암호화/SSL · TDD · DI)](./server-programming-techniques.md) — 크래시 덤프 분석, 함수형 프로그래밍, Cipher/SSL·TLS, 디자인 패턴, TDD, 의존성 주입
+- [💡 데이터베이스 (RDBMS · SQL/ORM/DAL · NoSQL)](./database.md) — MS-SQL/MySQL/PostgreSQL/SQLite, ORM/DAL, Redis/Memcached/MongoDB/DynamoDB 및 Write-Back 캐싱
+- [💡 비동기 I/O 모델 & 동시성 패러다임](./async-io-and-concurrency-models.md) — Proactor(IOCP/RIO/io_uring), Reactor(select/epoll/kqueue), Task 기반, Reactive(OORP/FRP), Actor 모델
+- [💡 웹 프레임워크 · RPC · 메시지 큐 (Spring · REST/gRPC · Kafka)](./web-rpc-message-queue.md) — Spring/ASP.NET Core/Node.js, REST vs gRPC 및 Apache Kafka 아키텍처
+- [💡 클라우드 · 데이터 클러스터링 · 컨테이너 · AI 인프라](./cloud-container-and-data-ai.md) — AWS/GCP/Azure/Serverless, Apache Spark, Docker/Kubernetes 및 TensorFlow/PyTorch/Cloud ML
 
 ---
 
