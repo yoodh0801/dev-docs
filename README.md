@@ -40,6 +40,7 @@
   - [⚡ C++ Notes (C++ 학습 일지)](./notes/cpp-notes/README.md)
   - [🚀 C# Notes (C# 학습 일지)](./notes/csharp-notes/README.md)
   - [🎮 Game Developer Roadmap (게임 개발자 로드맵)](./notes/game-developer-roadmap-notes/README.md)
+  - [🕹️ 게임 개발 개념 라이브러리 노트](./notes/game-concepts-notes/README.md)
 
 ---
 

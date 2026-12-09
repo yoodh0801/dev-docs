@@ -12,3 +12,4 @@
 - [⚡ C++ Notes (C++ 학습 일지)](./cpp-notes/README.md) — C++ 기초, OOP/Rule of 5, 템플릿·STL, RAII/스마트 포인터, 모던 C++(C++11~23) 정리
 - [🚀 C# Notes (C# 학습 일지)](./csharp-notes/README.md) — C# 기초 문법부터 OOP, 컬렉션/제네릭, LINQ, 비동기, 모던 C# 및 미니 프로젝트까지 단계별 학습 정리
 - [🎮 Game Developer Roadmap (게임 개발자 로드맵)](./game-developer-roadmap-notes/README.md) — 게임 개발자(공통·클라이언트·서버) 단계별 학습 로드맵 정리
+- [🕹️ 게임 개발 개념 라이브러리 노트](./game-concepts-notes/README.md) — 14개 분야 175개 게임 개발 핵심 개념 및 실습 커리큘럼 총정리
