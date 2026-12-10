@@ -48,6 +48,7 @@
   - [🛠️ 셸 스크립팅 기초 가이드 (Bash & PowerShell)](./guides/shell-scripting-basics.md)
   - [🛠️ 디자인 패턴 실전 적용 및 리팩토링 가이드](./guides/design-patterns-in-practice.md)
 - **notes**
+  - [🤖 AI Notes (AI 토큰 활용 & 비교)](./notes/AI-notes/README.md)
   - [⚙️ C Notes (C 언어 학습 일지)](./notes/c-notes/README.md)
   - [⚡ C++ Notes (C++ 학습 일지)](./notes/cpp-notes/README.md)
   - [🚀 C# Notes (C# 학습 일지)](./notes/csharp-notes/README.md)

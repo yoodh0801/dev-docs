@@ -8,6 +8,7 @@
 
 ## 📚 노트 목록
 
+- [🤖 AI Notes (AI 토큰 활용 & 비교)](./AI-notes/README.md) — AI 토큰 소비 시점·규모, 토큰 절약 전략 및 Gemini·Claude·OpenAI 비교 정리
 - [⚙️ C Notes (C 언어 학습 일지)](./c-notes/README.md) — 컴파일 구조, 포인터, 동적 메모리, 구조체/전처리기, 파일 입출력 및 C 표준 변화 정리
 - [⚡ C++ Notes (C++ 학습 일지)](./cpp-notes/README.md) — C++ 기초, OOP/Rule of 5, 템플릿·STL, RAII/스마트 포인터, 모던 C++(C++11~23) 정리
 - [🚀 C# Notes (C# 학습 일지)](./csharp-notes/README.md) — C# 기초 문법부터 OOP, 컬렉션/제네릭, LINQ, 비동기, 모던 C# 및 미니 프로젝트까지 단계별 학습 정리
