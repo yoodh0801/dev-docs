@@ -22,6 +22,7 @@
 - [01. Antigravity 기본 슬래시 명령어 유니티 템플릿](./01_Templetes/01_Core_Slash_Command_Templates.md) — `/plan`, `/grill-me`, `/boost`, `/teamwork`, `/swarm`, `/goal`, `/compact`, `/learn`, `/schedule`, `/automation`, `/browser`, `/plugin` 유니티 복사용 템플릿
 - [02. Unity 전용 스킬 슬래시 명령어 템플릿](./01_Templetes/02_Unity_Skill_Slash_Templates.md) — `/new-unity-project`, `/unity-pipeline`, `/create-ui`, `/fix-3d-physics-collisions`, `/craft-game-floors`, `/project-auditor-fixes`, `/build-multiplayer-game` 등 단계별 스킬 슬래시 템플릿
 - [03. 프로젝트 전용 커스텀 슬래시 명령어(`SKILL.md`) 제작 템플릿](./01_Templetes/03_Custom_Slash_Skill_Authoring_Templates.md) — `.agents/skills/<name>/SKILL.md`로 `/unity-feature`, `/unity-verify`, `/unity-bug-triage` 등 커스텀 슬래시 명령어를 만드는 양식 및 공통 `GEMINI.md` 규칙 템플릿
+- [04. 프로젝트 마일스톤 · 아키텍처 현황 · 대화 압축(핸드오프) 문서 템플릿](./01_Templetes/04_Project_Context_Milestone_Handoff_Templates.md) — `ROADMAP.md`, `ARCHITECTURE.md`, `DECISIONS.md`, `HANDOFF.md`, `PROGRESS_LOG.md` 양식 및 `/unity-handoff` 자동화 템플릿
 
 ---
 
@@ -38,5 +39,6 @@ unity-prompt-notes/
 └── 01_Templetes/
     ├── 01_Core_Slash_Command_Templates.md
     ├── 02_Unity_Skill_Slash_Templates.md
-    └── 03_Custom_Slash_Skill_Authoring_Templates.md
+    ├── 03_Custom_Slash_Skill_Authoring_Templates.md
+    └── 04_Project_Context_Milestone_Handoff_Templates.md
 ```

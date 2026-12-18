@@ -1,4 +1,4 @@
-[← 이전: 02. Unity 스킬 슬래시 템플릿](./02_Unity_Skill_Slash_Templates.md) | [Unity Prompt Notes 목록](../README.md) | [00_Guides 목록 →](../00_Guides/01_Prompt_Principles_And_Antigravity_Workflow.md)
+[← 이전: 02. Unity 스킬 슬래시 템플릿](./02_Unity_Skill_Slash_Templates.md) | [Unity Prompt Notes 목록](../README.md) | [다음: 04. 마일스톤·현황·핸드오프 템플릿 →](./04_Project_Context_Milestone_Handoff_Templates.md)
 
 ---
 
@@ -216,5 +216,6 @@ description: >-
 
 - [01. Antigravity 기본 슬래시 명령어 유니티 템플릿](./01_Core_Slash_Command_Templates.md)
 - [02. Unity 전용 스킬 슬래시 명령어 템플릿](./02_Unity_Skill_Slash_Templates.md)
+- [04. 프로젝트 마일스톤 · 아키텍처 현황 · 대화 압축(핸드오프) 문서 템플릿 →](./04_Project_Context_Milestone_Handoff_Templates.md)
 - [01. 유니티 프롬프트 기본 원칙 & Antigravity 워크플로우](../00_Guides/01_Prompt_Principles_And_Antigravity_Workflow.md)
 - [src/Unity/Framework 구조](../../../src/Unity/Framework)
