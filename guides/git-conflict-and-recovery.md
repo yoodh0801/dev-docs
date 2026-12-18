@@ -84,9 +84,19 @@ git config --global rerere.enabled true
 
 ---
 
-### Step 3. Merge Tool 연동으로 편하게 해결하기
+### Step 3. GUI(GitHub Desktop · VS Code) 및 Merge Tool 활용하기
 
-터미널에서 직접 마커를 지우기 어렵다면 VS Code를 기본 Merge Tool로 설정해 시각적으로 비교·병합할 수 있습니다.
+#### 방법 A: GitHub Desktop + VS Code로 직관적으로 해결하기
+
+GUI 환경에서는 충돌 알림 팝업과 에디터 편의 버튼을 활용해 실수 없이 마커를 제거할 수 있습니다.
+
+1. **충돌 확인:** 병합(`Merge into current branch`) 또는 최신화(`Pull origin`) 중 충돌이 나면 *"Resolve conflicts before merging"* 팝업과 충돌 파일 수(`X conflicted files`)가 표시됩니다.
+2. **에디터에서 코드 선택:** 충돌 파일 우측의 **`Open in Visual Studio Code`** 버튼을 누른 뒤, 코드 상단의 **`Accept Current Change`**(현재 브랜치 코드), **`Accept Incoming Change`**(가져온 코드), **`Accept Both Changes`**(둘 다 반영) 중 하나를 클릭하거나 직접 수정·마커 제거 후 **반드시 저장(`Ctrl + S` / Mac: `Cmd + S`)**합니다.
+3. **병합 확정 또는 취소:** GitHub Desktop 팝업에서 모든 파일이 초록색 체크(**`No conflicts remaining`**)로 바뀌면 **`Continue merge`**(또는 `Commit merge`) → **`Push origin`**을 클릭합니다. 수정을 되돌리려면 하단 **`Abort merge`**를 눌러 충돌 직전 상태로 복구합니다.
+
+#### 방법 B: Git `mergetool` (CLI) 연동하기
+
+터미널에서 `git mergetool`로 VS Code 3-way 병합 편집기를 바로 띄우려면 아래 전역 설정을 등록합니다.
 
 ```bash
 # VS Code를 기본 merge tool / diff tool로 등록
@@ -161,6 +171,7 @@ git status
 | `git mergetool` 실행 시 `*.orig` 백업 파일이 생김 | Git이 충돌 해결 전 원본 백업 파일을 생성함 | `git config --global mergetool.keepBackup false` 설정 (기존 파일은 삭제) |
 | `git reset --hard` 후 커밋이 완전히 사라진 것 같음 | 브랜치 포인터만 뒤로 이동했고 객체는 아직 `.git`에 남아 있음 | `git reflog`에서 직전 커밋 해시를 찾아 브랜치 생성 또는 `reset`으로 복구 |
 | 파일 하나만 상대방(또는 내) 버전 전체로 바로 덮어쓰고 싶음 | 파일 전체를 한쪽 기준으로 선택하는 편이 나은 경우 | `git checkout --ours <파일>`(내 변경) 또는 `git checkout --theirs <파일>`(상대 변경) 후 `git add` *(주의: Rebase 중에는 `ours`/`theirs` 의미가 반대로 바뀜)* |
+| 팀 프로젝트에서 동일한 병합 충돌이 자꾸 반복됨 | 기준 브랜치(`main`)와 작업 격차가 크거나 동일 파일을 동시 수정함 | 작업 시작 전·중간에 수시로 `main` 최신 변경 사항을 반영하고, 팀원 간 작업 파일·기능 영역을 사전에 분리 |
 
 ---
 

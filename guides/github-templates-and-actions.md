@@ -154,4 +154,4 @@ gh run list --limit 5
 
 - [GitHub Docs - About issue and pull request templates](https://docs.github.com/en/communities/using-templates-to-encourage-useful-issues-and-pull-requests)
 - [GitHub Docs - Understanding GitHub Actions](https://docs.github.com/en/actions/get-started/understand-github-actions)
-- 관련 문서: [GitHub 개념 정리](../concepts/github.md) · [GitHub 협업 워크플로우 가이드](./github-collaboration.md)
+- 관련 문서: [GitHub 개념 정리 (`.github` · `CODEOWNERS` 구조 포함)](../concepts/github.md) · [GitHub 협업 워크플로우 가이드](./github-collaboration.md)

@@ -78,30 +78,55 @@ git log -n 5 --stat
 
 ### Step 4. 브랜치 생성, 이동 및 병합 (`branch` / `switch` / `merge`)
 
-기능 개발이나 버그 수정을 위해 독립적인 브랜치를 만들어 작업한 뒤 병합합니다.
+기능 개발이나 버그 수정을 위해 `main`을 직접 수정하지 않고, 목적별 접두사(`feature/기능명`, `fix/버그명`, `docs/문서명`)를 붙인 독립 브랜치를 만들어 작업한 뒤 병합합니다.
+
+#### 방법 A: CLI (터미널) 사용
 
 ```bash
-# 브랜치 목록 확인 (원격 포함 시 -a)
+# 1. 브랜치 생성 전 기준 브랜치(main)를 최신 상태로 동기화
+git switch main
+git pull origin main
+
+# 2. 브랜치 목록 확인 (원격 포함 시 -a)
 git branch -a
 
-# 새 브랜치를 생성하고 즉시 이동
+# 3. 새 브랜치를 생성하고 즉시 이동 (현재 위치 확인: git branch 의 * 표시)
 git switch -c feature/login
 
-# 기존 브랜치로 이동
-git switch main
+# 4. 원격 저장소(GitHub)에 새 브랜치 첫 업로드
+git push -u origin feature/login
 
-# main 브랜치 상태에서 feature/login 브랜치의 변경 사항을 병합
+# 5. 작업 완료 후 기준 브랜치(main)로 이동해 병합 (병합 방향 주의!)
+git switch main
+git pull origin main
 git merge feature/login
 
-# 병합 완료 후 더 이상 필요 없는 로컬 브랜치 삭제
+# 6. 병합 완료 후 더 이상 필요 없는 로컬 브랜치 삭제
 git branch -d feature/login
 ```
+
+#### 방법 B: GitHub Desktop (GUI) 사용
+
+명령어 없이 시각적 화면으로 브랜치 생성·병합을 진행할 때도 기준은 동일합니다.
+
+1. **기준 브랜치 최신화:** 상단 `Current branch` 탭에서 `main` 선택 후 우측 상단 **`Fetch origin`** (또는 **`Pull origin`**) 클릭
+2. **새 브랜치 생성 및 원격 반영:**
+   * `Current branch` 드롭다운 우측 상단 **`New branch`** 클릭 (단축키: `Ctrl + Shift + N` / Mac: `Cmd + Shift + N`)
+   * 이름 입력 후 **`Create branch`** 클릭 시 즉시 해당 브랜치로 전환되며, 우측 상단 **`Publish branch`** 버튼으로 GitHub에 업로드할 수 있습니다.
+3. **로컬 병합 및 정리:**
+   * 작업 브랜치의 변경 사항을 모두 커밋한 뒤, 반드시 **`Current branch`를 병합 대상(`main`)으로 먼저 전환**하고 최신화합니다.
+   * 상단 메뉴 **`Branch` → `Merge into current branch...`** (`Ctrl + Shift + M` / Mac: `Cmd + Shift + M`)에서 `feature/...`를 선택해 **`Create a merge commit`** 클릭 → **`Push origin`**으로 반영합니다.
+   * 병합이 끝난 브랜치는 `Current branch` 목록에서 우클릭 → **`Delete...`**로 정리할 수 있습니다.
+
+> **주의 (Best Practices):**
+> * `main` 브랜치에서 직접 작업하지 말고 항상 새 브랜치를 분기하세요.
+> * 작업 브랜치에 **커밋하지 않은 변경 사항**이 남아 있으면 브랜치 전환이나 병합 중 오류가 날 수 있으므로 항상 커밋(`Commit`) 또는 임시 저장(`Stash`) 상태를 먼저 확인하세요.
 
 #### 병합 충돌(Merge Conflict)이 발생했을 때
 
 1. `git status`로 충돌이 발생한 파일(`both modified`)을 확인합니다.
 2. 파일을 열어 `<<<<<<<`, `=======`, `>>>>>>>` 마커 부분을 원하는 코드로 정리하고 마커를 삭제합니다.
-3. 수정한 파일을 다시 스테이징하고 병합 커밋을 완료합니다.
+3. 수정한 파일을 다시 스테이징하고 병합 커밋을 완료합니다. (GUI 해결 방법과 `diff3`·`rebase` 충돌 심화 절차는 [Git 충돌 해결 및 이력 복구 가이드](./git-conflict-and-recovery.md) 참고)
 
 ```bash
 git add <충돌_해결한_파일>
@@ -194,4 +219,4 @@ git log --oneline -n 5 --decorate
 
 - [Pro Git Book (공식 한글판)](https://git-scm.com/book/ko/v2)
 - [Git Cheat Sheet (GitHub Education)](https://education.github.com/git-cheat-sheet-education.pdf)
-- 관련 문서: [Git 개념 정리](../concepts/git.md) · [Git 설치 방법 가이드](./git-installation.md)
+- 관련 문서: [Git 개념 정리](../concepts/git.md) · [Git 설치 방법 가이드](./git-installation.md) · [Git 충돌 해결 가이드](./git-conflict-and-recovery.md)

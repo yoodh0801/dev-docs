@@ -2,9 +2,9 @@
 
 ---
 
-# 🛠️ GitHub 협업 워크플로우 가이드 (PR · Code Review · Issue)
+# 🛠️ GitHub 협업 워크플로우 가이드 (팀 초대 · PR · Code Review · Issue)
 
-> **목적:** GitHub에서 Issue 등록부터 브랜치 작업, Pull Request(PR) 생성, 코드 리뷰 반영, 원격 저장소 동기화(`upstream`)까지 팀 협업의 표준 절차를 익힙니다.
+> **목적:** GitHub 저장소에 협업자·팀을 초대해 권한을 설정하는 것부터 Issue 등록, 브랜치 작업, Pull Request(PR) 생성·리뷰·병합, `upstream` 동기화까지 팀 협업의 전체 절차를 익힙니다.
 
 * **대상 환경:** Git + GitHub 계정 (팀 저장소 또는 오픈소스 Fork 저장소)
 * **작성일 / 최종 수정일:** 2026-12-08
@@ -20,12 +20,31 @@
 
 ## 2. 진행 절차 (Step-by-Step)
 
-### Step 1. 협업 방식 선택하기 (Branch vs Fork)
+### Step 1. 협업 방식 선택 및 저장소 팀원 초대·권한 설정
+
+#### 1) 협업 방식 선택 (Branch vs Fork)
 
 | 방식 | 설명 | 적합한 경우 |
 | :--- | :--- | :--- |
 | **Branch 기반 (Shared Repo)** | 같은 저장소에 쓰기 권한을 가진 팀원들이 직접 기능 브랜치를 푸시하고 PR 생성 | 사내 팀, 소규모~중규모 팀 프로젝트 |
 | **Fork 기반 (Fork & PR)** | 원본 저장소(`upstream`)를 내 계정(`origin`)으로 복제(Fork)한 뒤 PR 전송 | 오픈소스 기여, 외부 컨트리뷰터 협업 |
+
+#### 2) 협업자(Collaborator) / 팀 초대 및 권한 부여
+
+Branch 기반 협업을 시작하려면 저장소 관리자가 팀원에게 접근 권한을 부여해야 합니다.
+
+* **개인 계정(Personal) 저장소:** 저장소 상단 **`Settings`** → 좌측 **`Collaborators`** → **`Add people`** 클릭 후 GitHub Username·이름·이메일로 검색해 초대 발송 → 팀원이 이메일 또는 GitHub 알림에서 **`Accept invitation`** 클릭
+* **조직(Organization) 저장소:** **`Settings`** → **`Collaborators and teams`** → **`Add people`**(개별/외부 협업자) 또는 **`Add teams`**(팀 단위)로 추가 후 역할(Role) 지정
+
+| 권한(Role) | 주요 가능 작업 | 권장 대상 |
+| :--- | :--- | :--- |
+| **Read** | 코드 열람, 이슈 및 PR 조회·코멘트 작성 | 이해관계자, 외부 참고 인원 |
+| **Triage** | 이슈·PR 라벨링, 담당자 지정, 닫기·재오픈 관리 | 이슈 트리아지·커뮤니티 운영 담당 |
+| **Write** | 코드 푸시(`push`), 브랜치 생성·관리, PR 병합 | 일반 개발자, 핵심 기여 팀원 |
+| **Maintain** | 민감 설정을 제외한 저장소 설정·워크플로우 관리 | 프로젝트 리드, 릴리즈 관리자 |
+| **Admin** | 저장소 삭제, 권한 부여·회수, 보안·브랜치 보호 규칙 설정 | 저장소 소유자, 관리자 |
+
+> **권한 관리 주의사항:** 처음부터 `Admin` 대신 최소 권한 원칙에 따라 `Write` 등 필요한 권한만 부여하세요. 발송된 초대 링크는 기본 **7일** 후 만료되며, 협업 종료·팀 이탈 인원은 `Collaborators`에서 **`Remove`**로 즉시 회수해야 합니다.
 
 ---
 
@@ -44,7 +63,7 @@ git switch -c feat/12-player-dash
 
 ### Step 3. 작업 커밋 및 Pull Request(PR) 생성
 
-작업을 마친 뒤 원격에 브랜치를 푸시하고 GitHub 웹(또는 `gh` CLI)에서 PR을 생성합니다.
+작업을 마친 뒤 원격에 브랜치를 푸시하고 GitHub 웹, GitHub Desktop 또는 `gh` CLI에서 PR을 생성합니다.
 
 ```bash
 git add .
@@ -52,16 +71,19 @@ git commit -m "feat: implement player dash cooldown"
 git push -u origin feat/12-player-dash
 ```
 
-* **좋은 PR 작성 팁:**
-  * 제목은 변경 사항이 드러나게 명확히 작성합니다.
-  * 본문에 **변경 이유, 핵심 구현 내용, 테스트/확인 방법, 관련 Issue 연결(`Closes #12`)**을 적습니다.
-  * 아직 작업 중이지만 미리 공유하고 싶다면 **Draft PR**로 생성합니다.
+* **PR 생성 진입 경로:**
+  * **GitHub 웹:** 저장소 상단 노란색 배너의 **`Compare & pull request`** 클릭
+  * **GitHub Desktop:** `Publish branch` / `Push origin` 후 상단 메뉴 **`Branch` → `Create Pull Request`** (`Ctrl + R` / Mac: `Cmd + R`) 클릭
+* **PR 작성 및 검수 체크리스트:**
+  * **브랜치 방향 확인:** 상단 설정이 `base: main` ← `compare: feat/12-player-dash`인지 반드시 확인합니다.
+  * **제목과 본문:** 제목은 변경 사항이 드러나게(예: `[Feat] 대시 쿨타임 구현`) 쓰고, 본문에 **변경 이유, 주요 수정 사항, 테스트 방법, 관련 Issue 연결(`Closes #12`)**을 적습니다(PR 템플릿이 있으면 양식 준수).
+  * **리뷰어·셀프 리뷰·단위 분리:** 우측 **`Reviewers`**에 검토자를 지정하고, 작업 중 공유 목적이면 **Draft PR**로 생성합니다. 한 PR에 수십 개 파일을 몰아넣지 말고 작은 단위로 쪼개 올리며, 생성 직후 **`Files changed`** 탭에서 불필요한 주석·디버깅 로그가 없는지 셀프 리뷰합니다.
 
 ---
 
 ### Step 4. 코드 리뷰 반영 및 안전한 재푸시
 
-리뷰어 피드백을 반영할 때는 새 커밋을 추가하거나, 로컬 브랜치 커밋을 정리한 뒤 안전하게 푸시합니다.
+리뷰어가 특정 코드 라인에 남긴 코멘트를 확인한 뒤, **로컬의 동일한 작업 브랜치**에서 수정·커밋하고 다시 푸시하면 기존 PR에 내역이 자동으로 반영됩니다.
 
 ```bash
 # 방법 A: 수정 사항을 일반 커밋으로 추가 (리뷰어가 변경 이력을 보기 쉬움)
@@ -97,12 +119,14 @@ git push origin main
 
 ### Step 6. PR 병합 후 브랜치 정리 및 보호 규칙
 
-PR이 병합되면 원격/로컬의 작업 브랜치를 삭제하고, `main` 브랜치는 **Branch Protection Rules**로 보호하는 것이 좋습니다.
+모든 리뷰 승인(Approve)과 체크가 끝나면 PR을 병합하고 로컬 환경을 최신화합니다.
 
-* **권장 보호 규칙 (`Settings > Branches`):**
-  * `Require a pull request before merging` (직접 `main` 푸시 차단)
-  * `Require approvals` (최소 1명 이상 코드 리뷰 승인 필수)
-  * `Require status checks to pass` (CI 빌드/테스트 통과 필수)
+1. **PR 병합 및 원격 브랜치 삭제:** GitHub PR 하단 **`Merge pull request`** → **`Confirm merge`** 클릭 후 표시되는 **`Delete branch`** 버튼으로 사용 완료된 원격 작업 브랜치를 삭제합니다.
+2. **로컬 환경 최신화:** 로컬에서 `main` 브랜치로 이동해 `git pull origin main` (GitHub Desktop: `Current branch: main` 선택 후 **`Fetch origin` → `Pull origin`**)을 실행하고 불필요한 로컬 브랜치를 삭제합니다.
+3. **권장 보호 규칙 (`Settings > Branches`):**
+   * `Require a pull request before merging` (직접 `main` 푸시 차단)
+   * `Require approvals` (최소 1명 이상 코드 리뷰 승인 필수)
+   * `Require status checks to pass` (CI 빌드/테스트 통과 필수)
 
 ---
 
