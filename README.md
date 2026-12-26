@@ -56,6 +56,7 @@
 - **notes**
   - [🤖 AI Notes (AI 토큰 활용 & 비교)](./notes/AI-notes/README.md)
   - [🧩 Unity Prompt Notes (유니티 개발 프롬프트 가이드)](./notes/unity-prompt-notes/README.md)
+  - [🚀 Antigravity × Unity 게임 개발 접근 방법론](./notes/antigravity-unity-game-dev-notes/README.md)
   - [⚙️ C Notes (C 언어 학습 일지)](./notes/c-notes/README.md)
   - [⚡ C++ Notes (C++ 학습 일지)](./notes/cpp-notes/README.md)
   - [🚀 C# Notes (C# 학습 일지)](./notes/csharp-notes/README.md)
