@@ -1,8 +1,8 @@
-[← Unity Prompt Notes 목록](../README.md) | [00_Guides: 기본 원칙](../00_Guides/01_Prompt_Principles_And_Antigravity_Workflow.md) | [다음: 02. Unity 스킬 슬래시 템플릿 →](./02_Unity_Skill_Slash_Templates.md)
+[← 이전: 01. 상황별 치트시트](./01_Prompt_CheatSheet_By_Situation.md) | [목록으로](../README.md) | [다음: 03. Unity 스킬 슬래시 템플릿 →](./03_Unity_Skill_Slash_Templates.md)
 
 ---
 
-# 01. Antigravity 기본 슬래시 명령어 유니티 템플릿
+# 02. Antigravity 기본 슬래시 명령어 유니티 템플릿
 
 > **사용 목적:** Antigravity의 내장 슬래시 명령어(`/plan`, `/grill-me`, `/boost`, `/teamwork`, `/swarm`, `/goal`, `/compact`, `/learn`, `/schedule`, `/automation`, `/browser`, `/plugin`)를 유니티 개발 상황에 맞게 바로 복사해 쓸 수 있는 전용 프롬프트 템플릿을 제공한다.
 
@@ -201,6 +201,8 @@
 
 ## 🔗 참고 자료
 
-- [01. 유니티 프롬프트 기본 원칙 & Antigravity 워크플로우](../00_Guides/01_Prompt_Principles_And_Antigravity_Workflow.md)
-- [04. 상황별 복사용 프롬프트 치트시트](../00_Guides/04_Prompt_CheatSheet_By_Situation.md)
-- [02. Unity 전용 스킬 슬래시 명령어 템플릿 →](./02_Unity_Skill_Slash_Templates.md)
+* [02. 프로젝트 착수 · 프롬프트 설계 · 메모리 세팅](../01_Methodologies/02_Project_Kickoff_Prompts_And_Memory.md)
+* [04. AI 친화적 Unity 아키텍처 & 스킬 라우팅 (병렬 vs 직렬 경계)](../01_Methodologies/04_AI_Friendly_Architecture_And_Skills.md)
+* [07. 주의점 & 트러블슈팅 총정리](../01_Methodologies/07_Cautions_And_Troubleshooting_Playbook.md)
+* [01. 상황별 복사용 프롬프트 치트시트](./01_Prompt_CheatSheet_By_Situation.md)
+* [03. Unity 전용 스킬 슬래시 명령어 템플릿 →](./03_Unity_Skill_Slash_Templates.md)

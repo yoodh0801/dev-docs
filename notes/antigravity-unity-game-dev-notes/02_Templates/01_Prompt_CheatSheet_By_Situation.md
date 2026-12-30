@@ -1,10 +1,24 @@
-[← 이전: 03. 디버깅·폴리싱·최적화](./03_Debugging_Optimization_And_Polish_Prompts.md) | [Unity Prompt Notes 목록](../README.md) | [notes 목록](../../README.md)
+[← 목록으로](../README.md) | [02. 착수 · 프롬프트 · 메모리](../01_Methodologies/02_Project_Kickoff_Prompts_And_Memory.md) | [07. 주의점 · 체크리스트](../01_Methodologies/07_Cautions_And_Troubleshooting_Playbook.md) | [다음: 02. 기본 슬래시 템플릿 →](./02_Core_Slash_Command_Templates.md)
 
 ---
 
-# 04. 상황별 복사용 프롬프트 치트시트
+# 01. 상황별 복사용 프롬프트 치트시트
 
-> **학습 목표:** 유니티 개발 단계별로 `<...>` 부분만 채워 바로 복사·실행할 수 있는 실전 프롬프트와, Antigravity 협업 시 실수를 예방하는 체크리스트를 제공한다.
+> **사용 목적:** 유니티 개발 단계별로 `<...>` 부분만 채워 바로 복사·실행할 수 있는 실전 프롬프트 모음입니다. 각 프롬프트의 설계 근거는 [02. 프로젝트 착수 · 프롬프트 설계 · 메모리 세팅](../01_Methodologies/02_Project_Kickoff_Prompts_And_Memory.md)을, 작업 전후 안전 체크리스트(Golden Rules)는 [07. 주의점 & 트러블슈팅 총정리](../01_Methodologies/07_Cautions_And_Troubleshooting_Playbook.md)를 참고하세요.
+
+---
+
+## 0. 범용 요청 골격 (모든 작업 공통)
+
+```text
+[환경] Unity <버전> / <2D|3D> / <URP|BiRP|HDRP> / <Input System|Legacy> / <UI Toolkit|uGUI>
+[목표] <구현하거나 고치고 싶은 기능·증상 1~2문장>
+[대상/규칙]
+- 참고할 기존 파일/패턴: <예: Assets/Scripts/..., EventChannelSO / IStateMachine 패턴 유지>
+- 건드리지 말 것: <예: 기존 씬 배치, 패키지 설정, 관련 없는 파일>
+[완료 기준]
+- <예: 컴파일 성공, EditMode/PlayMode 테스트 통과, 콘솔 에러 0건 확인>
+```
 
 ---
 
@@ -97,22 +111,10 @@ Play Mode에서 <특정 상황>일 때 <예상과 다른 상태>가 나와.
 
 ---
 
-## 5. Antigravity + Unity 작업 Golden Rules (체크리스트)
-
-| 체크 | 원칙 | 이유 |
-| :---: | :--- | :--- |
-| [ ] | **작업 전 Git 커밋/스태시 상태 확인 요청** | 에디터 제어·리팩토링 중 씬/에셋이 꼬였을 때 즉시 되돌릴 안전망 확보 |
-| [ ] | **"분석/평가만" vs "수정/검증까지" 구분** | 의도치 않은 씬·프리팹·설정 변경 방지 |
-| [ ] | **버전 · 파이프라인 · 입력 · UI 방식 4종 고정** | 프로젝트와 안 맞는 구형 API나 다른 UI/렌더 코드 생성 차단 |
-| [ ] | **대상 프로젝트 경로(`--project-path`) 명시** | 여러 에디터를 열어 둔 상태에서도 엉뚱한 프로젝트 수정 방지 |
-| [ ] | **임시 디버그 코드/로그 제거 명시** | 검증용 `Debug.Log`나 테스트 오브젝트가 커밋에 섞이는 것 방지 |
-| [ ] | **작업 전환 시 새 대화 / 긴 작업은 `/compact`** | 이전 턴의 대량 코드·콘솔 로그 누적으로 인한 토큰 낭비 방지 |
-
----
-
 ## 🔗 참고 자료
 
-- [01. 유니티 프롬프트 기본 원칙 & Antigravity 워크플로우](./01_Prompt_Principles_And_Antigravity_Workflow.md)
-- [02. 프로젝트 초기 구축 · 아키텍처 · 에디터 제어 프롬프트](./02_Project_Setup_And_Architecture_Prompts.md)
-- [03. 디버깅 · 게임 완성도 보강 · 최적화 · 확장 프롬프트](./03_Debugging_Optimization_And_Polish_Prompts.md)
-- [AI Notes - 02. AI 토큰 절약 실전 전략](../../AI-notes/02_Token_Optimization_Strategies.md)
+* [02. 프로젝트 착수 · 프롬프트 설계 · 메모리 세팅](../01_Methodologies/02_Project_Kickoff_Prompts_And_Memory.md) (맥락 5요소 · 4계층 메모리)
+* [07. 주의점 & 트러블슈팅 총정리](../01_Methodologies/07_Cautions_And_Troubleshooting_Playbook.md) (Golden Rules 체크리스트 · 진단 트리)
+* [02. Antigravity 기본 슬래시 명령어 유니티 템플릿 →](./02_Core_Slash_Command_Templates.md)
+* [03. Unity 전용 스킬 슬래시 명령어 템플릿](./03_Unity_Skill_Slash_Templates.md)
+* [02. AI 토큰 절약 실전 전략](../../AI-notes/02_Token_Optimization_Strategies.md)

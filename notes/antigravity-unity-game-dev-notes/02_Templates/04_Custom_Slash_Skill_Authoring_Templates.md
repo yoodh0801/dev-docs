@@ -1,10 +1,10 @@
-[← 이전: 02. Unity 스킬 슬래시 템플릿](./02_Unity_Skill_Slash_Templates.md) | [Unity Prompt Notes 목록](../README.md) | [다음: 04. 마일스톤·현황·핸드오프 템플릿 →](./04_Project_Context_Milestone_Handoff_Templates.md)
+[← 이전: 03. Unity 스킬 슬래시 템플릿](./03_Unity_Skill_Slash_Templates.md) | [목록으로](../README.md) | [다음: 05. 마일스톤 · 핸드오프 템플릿 →](./05_Project_Context_Milestone_Handoff_Templates.md)
 
 ---
 
-# 03. 프로젝트 전용 커스텀 슬래시 명령어(`SKILL.md`) 제작 템플릿
+# 04. 프로젝트 전용 커스텀 슬래시 명령어(`SKILL.md`) & `GEMINI.md` 제작 템플릿
 
-> **사용 목적:** 유니티 프로젝트 루트의 `.agents/skills/<명령어명>/SKILL.md`에 커스텀 스킬을 등록해, 채팅창에 `/<명령어명>`만 입력해도 팀 규칙과 에디터 검증 절차가 자동 실행되는 **프로젝트 전용 슬래시 명령어**를 만드는 템플릿을 제공한다.
+> **사용 목적:** 유니티 프로젝트 루트의 `.agents/skills/<명령어명>/SKILL.md`에 커스텀 스킬을 등록해, 채팅창에 `/<명령어명>`만 입력해도 팀 규칙과 에디터 검증 절차가 자동 실행되는 **프로젝트 전용 슬래시 명령어** 및 상시 규칙(`GEMINI.md`) 템플릿을 제공한다.
 
 ---
 
@@ -185,9 +185,9 @@ description: >-
 
 ---
 
-## 4. 보너스: 프로젝트 공통 맥락 고정용 `GEMINI.md` 템플릿
+## 4. 프로젝트 공통 맥락 고정용 `GEMINI.md` 템플릿
 
-유니티 프로젝트 루트(`<UnityProjectRoot>/GEMINI.md`)에 아래 규칙을 두면, `/plan`, `/boost`, `/unity-feature` 등 **모든 슬래시 명령어를 쓸 때마다 프로젝트 환경을 다시 입력하지 않아도 자동으로 반영**됩니다. (단, 단일 규칙 파일은 24KB 제한 내에서 간결하게 유지하세요.)
+유니티 프로젝트 루트(`<UnityProjectRoot>/GEMINI.md`)에 아래 규칙을 두면, `/plan`, `/boost`, `/unity-feature` 등 **모든 슬래시 명령어를 쓸 때마다 프로젝트 환경을 다시 입력하지 않아도 자동으로 반영**됩니다. (단, 단일 규칙 파일은 `24 KB` 제한 내에서 간결하게 유지하며, 로드·예산 원리는 [02. 프로젝트 착수 · 프롬프트 설계 · 메모리 세팅](../01_Methodologies/02_Project_Kickoff_Prompts_And_Memory.md)을 참고하세요.)
 
 ```markdown
 # Unity Project Rules (Antigravity Context)
@@ -214,8 +214,9 @@ description: >-
 
 ## 🔗 참고 자료
 
-- [01. Antigravity 기본 슬래시 명령어 유니티 템플릿](./01_Core_Slash_Command_Templates.md)
-- [02. Unity 전용 스킬 슬래시 명령어 템플릿](./02_Unity_Skill_Slash_Templates.md)
-- [04. 프로젝트 마일스톤 · 아키텍처 현황 · 대화 압축(핸드오프) 문서 템플릿 →](./04_Project_Context_Milestone_Handoff_Templates.md)
-- [01. 유니티 프롬프트 기본 원칙 & Antigravity 워크플로우](../00_Guides/01_Prompt_Principles_And_Antigravity_Workflow.md)
-- [src/Unity/Framework 구조](../../../src/Unity/Framework)
+* [02. Antigravity 기본 슬래시 명령어 유니티 템플릿](./02_Core_Slash_Command_Templates.md)
+* [03. Unity 전용 스킬 슬래시 명령어 템플릿](./03_Unity_Skill_Slash_Templates.md)
+* [05. 프로젝트 마일스톤 · 아키텍처 현황 · 핸드오프 템플릿 →](./05_Project_Context_Milestone_Handoff_Templates.md)
+* [02. 프로젝트 착수 · 프롬프트 설계 · 메모리 세팅](../01_Methodologies/02_Project_Kickoff_Prompts_And_Memory.md)
+* [07. 주의점 & 트러블슈팅 총정리](../01_Methodologies/07_Cautions_And_Troubleshooting_Playbook.md)
+* [src/Unity/Framework 구조](../../../src/Unity/Framework)

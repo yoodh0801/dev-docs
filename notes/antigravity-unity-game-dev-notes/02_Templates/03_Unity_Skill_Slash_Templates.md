@@ -1,10 +1,10 @@
-[← 이전: 01. 기본 슬래시 명령어](./01_Core_Slash_Command_Templates.md) | [Unity Prompt Notes 목록](../README.md) | [다음: 03. 커스텀 슬래시 제작 →](./03_Custom_Slash_Skill_Authoring_Templates.md)
+[← 이전: 02. 기본 슬래시 명령어](./02_Core_Slash_Command_Templates.md) | [목록으로](../README.md) | [다음: 04. 커스텀 슬래시 제작 →](./04_Custom_Slash_Skill_Authoring_Templates.md)
 
 ---
 
-# 02. Unity 전용 스킬 슬래시 명령어 템플릿
+# 03. Unity 전용 스킬 슬래시 명령어 템플릿
 
-> **사용 목적:** Antigravity에 탑재된 Unity 전용 스킬을 `/<스킬명>` 슬래시 명령어로 직접 호출해, 프로젝트 생성·패키지 관리·에디터 실시간 제어·물리/UI/비주얼 폴리싱·최적화·멀티플레이어까지 단계별로 바로 실행할 수 있는 템플릿을 제공한다.
+> **사용 목적:** Antigravity에 탑재된 Unity 전용 스킬을 `/<스킬명>` 슬래시 명령어로 직접 호출해, 프로젝트 생성·패키지 관리·에디터 실시간 제어·물리/UI/비주얼 폴리싱·최적화·멀티플레이어까지 단계별로 바로 실행할 수 있는 템플릿을 제공한다. 각 스킬을 언제 선택할지는 [04. AI 친화적 Unity 아키텍처 & 스킬 라우팅](../01_Methodologies/04_AI_Friendly_Architecture_And_Skills.md)을 참고하세요.
 
 ---
 
@@ -186,7 +186,7 @@ Unity 6.6+ 환경에서 Graph Toolkit(GTK)을 사용해 디자이너가 <대화/
 | **온라인 멀티플레이어** | `/build-multiplayer-game` | `"2~4인 협동 게임을 Netcode for GameObjects + Relay/Lobby로 구성하고, 호스트/조인 흐름과 상태 동기화 데싱크 방지 구조를 잡아 줘."` |
 | **라이브 백엔드 (UGS)** | `/build-live-game` | `"Unity Gaming Services로 익명 로그인, Cloud Save, Cloud Code 서버 검증 보상, Remote Config, 리더보드 연동을 구성해 줘."` |
 | **음성·텍스트 채팅** | `/setup-vivox-voice-chat` | `"로비/팀 채널, 거리 기반 근접 음성(Positional Voice) 및 음소거 제어 기능을 Unity Vivox로 연동해 줘."` |
-| **게임 텔레메트리** | `/instrument-game-telemetry` | `"스테이지 클리어율, 이탈 구간, 재화 수급 밸런스를 추적할 수 있게 Insights Events 텔레메트리 이벤트를 설계하고 심어 줘."` |
+| **게임 텔레메트리** | `/instrument-game-telemetry` | `"스테이지 클리어율, 이탈 구간, 재화 수급 밸런스를 추적할 수 있게 Insights Events 텔레트리 이벤트를 설계하고 심어 줘."` |
 | **다국어 로컬라이제이션** | `/localize-unity-project` | `"Unity Localization 패키지를 세팅하고 한국어·영어·일본어 Locale, String Table, CJK 폰트 폴백까지 연결해 줘."` |
 | **인앱 결제 (IAP)** | `/implement-in-app-purchases` | `"Unity IAP로 소비성 상품과 구독 상품 및 영수증 검증(또는 Stripe/Coda 직접 결제) 구조를 구현해 줘."` |
 | **광고 미디에이션** | `/levelplay-unity-integration` | `"LevelPlay 미디에이션으로 보상형/전면/배너 광고 배치 설계와 프라이버시·빌드 설정을 연동해 줘."` |
@@ -200,7 +200,8 @@ Unity 6.6+ 환경에서 Graph Toolkit(GTK)을 사용해 디자이너가 <대화/
 
 ## 🔗 참고 자료
 
-- [01. Antigravity 기본 슬래시 명령어 유니티 템플릿](./01_Core_Slash_Command_Templates.md)
-- [03. 프로젝트 전용 커스텀 슬래시 명령어(SKILL.md) 제작 템플릿 →](./03_Custom_Slash_Skill_Authoring_Templates.md)
-- [02. 프로젝트 초기 구축 · 아키텍처 · 에디터 제어 프롬프트](../00_Guides/02_Project_Setup_And_Architecture_Prompts.md)
-- [03. 디버깅 · 게임 완성도 보강 · 최적화 · 확장 프롬프트](../00_Guides/03_Debugging_Optimization_And_Polish_Prompts.md)
+* [02. Antigravity 기본 슬래시 명령어 유니티 템플릿](./02_Core_Slash_Command_Templates.md)
+* [04. 프로젝트 전용 커스텀 슬래시 명령어(SKILL.md) 제작 템플릿 →](./04_Custom_Slash_Skill_Authoring_Templates.md)
+* [04. AI 친화적 Unity 아키텍처 & 스킬 라우팅](../01_Methodologies/04_AI_Friendly_Architecture_And_Skills.md)
+* [05. 구현 · 자율 검증 · 실시간 디버깅 루프](../01_Methodologies/05_Autonomous_Dev_And_Debugging_Loop.md)
+* [06. 데이터 밸런싱 · 정적 감사 · 최적화 · 빌드 & 배포](../01_Methodologies/06_Data_Audit_Optimization_And_Release.md)
