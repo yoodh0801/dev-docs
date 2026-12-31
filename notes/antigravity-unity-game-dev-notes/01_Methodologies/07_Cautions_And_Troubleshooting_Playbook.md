@@ -49,7 +49,7 @@
 
 | 단계 | 피해야 할 안티패턴 | 올바른 대안 |
 | :--- | :--- | :--- |
-| **연동 (Setup)** | • deprecated된 구형 `Visual Studio Code Editor` 패키지 설치<br>• 에디터 재시작을 일으키는 `activeInputHandler` 설정 임의 변경 | • **`Visual Studio Editor` (`com.unity.ide.visualstudio` 2.0.20+)** 사용<br>• 먼저 `manifest.json` / `ProjectSettings` 확인 후 기존 입력 백엔드 존중 |
+| **연동 (Setup)** | • deprecated된 구형 `Visual Studio Code Editor` 패키지 설치<br>• **Antigravity IDE**에 Microsoft `C# Dev Kit` 또는 Workspace/기업 계정 로그인 시도<br>• 에디터 재시작을 일으키는 `activeInputHandler` 설정 임의 변경 | • **`Visual Studio Editor` (`com.unity.ide.visualstudio` 2.0.20+)** 사용<br>• Antigravity IDE는 **개인 Google 계정 + 오픈소스 C# 확장(Open VSX)** 사용 (기업/공식 `C# Dev Kit` 필요 시 VS Code 확장 또는 App 사용)<br>• 먼저 `manifest.json` / `ProjectSettings` 확인 후 기존 입력 백엔드 존중 |
 | **프로토타입** | • 재미 검증 전부터 완벽한 세이브·상점·업적·라이트맵 베이킹·과잉 추상화 요구 | • Greybox/Primitive로 코어 루프 재미부터 48시간 내 검증 후 확장 |
 | **아키텍처 · 입력** | • 게임플레이 코드에서 `Keyboard.current`, `Input.GetKey` 직접 폴링<br>• `UI`와 `Gameplay`가 서로 싱글톤으로 직접 참조 | • 공용 `InputActions` 콜백(`OnEnable`/`OnDisable`) 구독<br>• `EventChannelSO` / `IStateMachine` / `ServiceLocator`로 디커플링 |
 | **병렬 협업 (`/teamwork`·`/swarm`)** | • 여러 워커가 **동일 `.unity` 씬 / `.prefab` / `manifest.json` 동시 수정**<br>• 한 에디터에 여러 에이전트가 동시에 `recompile`/`scene` 명령 전송 | • 읽기 조사·독립 순수 C# 모듈/테스트만 병렬 분업<br>• 씬 수정과 실행 중 에디터 제어는 **단일 창구 직렬화** (또는 Worktree + `--project-path` 격리) |

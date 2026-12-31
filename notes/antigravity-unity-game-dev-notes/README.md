@@ -15,7 +15,7 @@
 ## 🧭 전체 협업 흐름 구조
 
 ```text
-[01. 환경 연동]  Unity ↔ VS Code (C# Dev Kit) ↔ Antigravity (Plugin · unity-cli · Pipeline / MCP)
+[01. 환경 연동]  Unity + VS Code / Antigravity IDE / Antigravity App (+ Pipeline / MCP)
          │
          ▼
 [02~05. 제작]    착수/프롬프트/메모리(GEMINI.md/HANDOFF) → 마일스톤/Craft → 아키텍처/스킬 → 자율 검증·디버깅
@@ -35,7 +35,7 @@
 | 번호 | 문서 | 핵심 다루는 주제 | 연계 문서 |
 | :---: | :--- | :--- | :--- |
 | **00** | [Antigravity × Unity 개발 전체 흐름 한눈에 보기](./01_Methodologies/00_Overview_End_To_End_Workflow.md) | 연동 → 착수 → 구현 → 검증 → 빌드·배포 전체 흐름 요약, 상황별 진입 가이드, Human Director vs AI 역할 원칙 | [AI 토큰 절약 전략](../AI-notes/02_Token_Optimization_Strategies.md) |
-| **01** | [Unity · VS Code · Antigravity 연동 가이드](./01_Methodologies/01_Unity_VSCode_Antigravity_Setup.md) | Unity ↔ VS Code(`com.unity.ide.visualstudio` 2.0.20+ · Microsoft `Unity` 확장 · F5 디버깅), VS Code `Google Antigravity` 확장/App, 공식 Unity Plugin·`unity-cli`·`com.unity.pipeline` 및 MCP 연동 | [Unity · Cursor 연동 가이드](../../guides/unity-cursor-setup.md) |
+| **01** | [Unity 연동 가이드: VS Code · Antigravity IDE · Antigravity App](./01_Methodologies/01_Unity_VSCode_Antigravity_Setup.md) | **방식 1(`VS Code + Antigravity`)** · **방식 2(`Antigravity IDE`)** · **방식 3(`Antigravity App`)** 연동 절차, 공식 Unity Plugin·`unity-cli`·`com.unity.pipeline` 및 MCP 연결 | [Unity · Cursor 연동 가이드](../../guides/unity-cursor-setup.md) |
 | **02** | [프로젝트 착수 · 프롬프트 설계 · 메모리 세팅](./01_Methodologies/02_Project_Kickoff_Prompts_And_Memory.md) | `new-unity-project`(Paved/Guided/Bare), 프롬프트 맥락 5요소·기본 슬래시 선택, `GEMINI.md`(`24KB`/`20k tokens`) vs `ROADMAP`/`ARCHITECTURE`/`HANDOFF` 4계층 세팅 | [치트시트](./02_Templates/01_Prompt_CheatSheet_By_Situation.md) · [문서 템플릿](./02_Templates/05_Project_Context_Milestone_Handoff_Templates.md) |
 | **03** | [마일스톤별 개발 흐름 & 게임 완성도(Craft Floors)](./01_Methodologies/03_Milestone_Flow_And_Game_Craft.md) | Concept → Prototype(`image-generator`) → First Playable → Vertical Slice(`craft-game-floors` 14층 · `"score it"` 평가/적용·라이팅·BiRP→URP·오디오) → Alpha(`Scope Creep` 통제) | [01. 수명주기 & 마일스톤](../game-development-methodology-notes/01_Methodologies/01_Production_Lifecycle_And_Milestones.md) |
 | **04** | [AI 친화적 Unity 아키텍처 & 스킬 라우팅](./01_Methodologies/04_AI_Friendly_Architecture_And_Skills.md) | 디커플링 4원칙([src/Unity/Framework](../../src/Unity/Framework)), 패키지·GTK·UI/물리/AI/멀티/라이브 프롬프트, 모바일 대비 Input System 규율, **전체 Unity 스킬 라우팅 맵**, `/teamwork`·`/swarm` 병렬/직렬 경계 | [Unity 스킬 슬래시](./02_Templates/03_Unity_Skill_Slash_Templates.md) · [02. 핸드오프](../game-development-methodology-notes/01_Methodologies/02_Cross_Discipline_Handoff_Workflow.md) |
@@ -57,7 +57,7 @@
 
 ## 🎯 상황별 빠른 진입 가이드
 
-* **처음 흐름을 파악하고 도구를 연결할 때:** [00. 전체 흐름 요약](./01_Methodologies/00_Overview_End_To_End_Workflow.md) → [01. Unity · VS Code · Antigravity 연동 가이드](./01_Methodologies/01_Unity_VSCode_Antigravity_Setup.md)
+* **처음 흐름을 파악하고 도구를 연결할 때:** [00. 전체 흐름 요약](./01_Methodologies/00_Overview_End_To_End_Workflow.md) → [01. Unity 연동 가이드 (VS Code · IDE · App)](./01_Methodologies/01_Unity_VSCode_Antigravity_Setup.md)
 * **새 게임 착수 · 프롬프트 · 프로젝트 메모리 세팅:** [02. 프로젝트 착수 · 프롬프트 · 메모리](./01_Methodologies/02_Project_Kickoff_Prompts_And_Memory.md) + [01. 상황별 치트시트](./02_Templates/01_Prompt_CheatSheet_By_Situation.md)
 * **프로그래머 아트를 탈피해 게임 완성도를 끌어올릴 때:** [03. 마일스톤 · Craft Floors](./01_Methodologies/03_Milestone_Flow_And_Game_Craft.md)
 * **기존 프로젝트 구조 설계 · 스킬 선택 · 실시간 디버깅:** [04. AI 친화적 아키텍처 · 스킬](./01_Methodologies/04_AI_Friendly_Architecture_And_Skills.md) → [05. 자율 검증 · 디버깅 루프](./01_Methodologies/05_Autonomous_Dev_And_Debugging_Loop.md)
