@@ -13,7 +13,7 @@
 Unity 프로젝트는 일반 웹/앱과 달리 **C# 스크립트(`*.cs`)와 바이너리·YAML 에셋(`.unity`, `.prefab`, `.meta`)**이 얽혀 있습니다. 따라서 **"환경 연결 → 맥락 고정 → 단계별 구현 → 에디터 실시간 검증 → 최적화·출시"**라는 흐름을 순서대로 밟아야 AI와 사람 모두 시행착오 없이 속도를 낼 수 있습니다.
 
 ```text
-[1단계: 환경 연동]        01. Unity ↔ VS Code ↔ Antigravity(Plugin / Pipeline / MCP) 연결
+[1단계: 환경 연동]        01. VS Code 확장 · Antigravity IDE · Antigravity App 방식 중 선택 연결
          │
          ▼
 [2단계: 착수 & 메모리]     02. 프로젝트 착수(Paved/Guided/Bare) · 프롬프트 5요소 · GEMINI.md/ROADMAP/HANDOFF 세팅
@@ -42,7 +42,7 @@ Unity 프로젝트는 일반 웹/앱과 달리 **C# 스크립트(`*.cs`)와 바�
 | 순서 | 문서 | 이 단계에서 해결하는 핵심 질문 | 바로 이어지는 템플릿 (`02_Templates`) |
 | :---: | :--- | :--- | :--- |
 | **00** | **전체 개발 흐름 한눈에 보기** *(현재 문서)* | 전체 제작 파이프라인과 문서 맵은 어떻게 구성되어 있는가? | - |
-| **01** | [Unity · VS Code · Antigravity 연동 가이드](./01_Unity_VSCode_Antigravity_Setup.md) | Unity C# 편집(VS Code)과 Antigravity 에이전트 제어(`Plugin`·`unity-cli`·`Pipeline`·`MCP`)를 어떻게 연결하나? | - |
+| **01** | [Unity 연동 가이드: VS Code · Antigravity IDE · Antigravity App](./01_Unity_VSCode_Antigravity_Setup.md) | `Unity + VS Code`, `Unity + Antigravity IDE`, `Unity + Antigravity App` 3가지 연동 방식 및 `unity-cli`·`Pipeline`·`MCP` 연결 | - |
 | **02** | [프로젝트 착수 · 프롬프트 설계 · 메모리 세팅](./02_Project_Kickoff_Prompts_And_Memory.md) | 새 프로젝트를 어떤 전략으로 시작하고, 에이전트가 헛발질하지 않게 프롬프트와 `GEMINI.md`·`HANDOFF.md`를 어떻게 짜나? | [치트시트](../02_Templates/01_Prompt_CheatSheet_By_Situation.md) · [기본 슬래시](../02_Templates/02_Core_Slash_Command_Templates.md) · [커스텀 스킬/`GEMINI.md`](../02_Templates/04_Custom_Slash_Skill_Authoring_Templates.md) · [문서 템플릿](../02_Templates/05_Project_Context_Milestone_Handoff_Templates.md) |
 | **03** | [마일스톤별 개발 흐름 & 게임 완성도(Craft Floors)](./03_Milestone_Flow_And_Game_Craft.md) | 프로토타입부터 알파까지 단계별로 무엇을 만들고 버려야 하며, "프로그래머 아트"를 어떻게 벗어나는가? | [Unity 스킬 슬래시](../02_Templates/03_Unity_Skill_Slash_Templates.md) |
 | **04** | [AI 친화적 Unity 아키텍처 & 스킬 라우팅](./04_AI_Friendly_Architecture_And_Skills.md) | AI가 코드를 고칠 때 다른 씬·시스템이 안 깨지게 구조를 어떻게 나누고, 상황마다 어떤 Unity 스킬·병렬 전략을 고르나? | [Unity 스킬 슬래시](../02_Templates/03_Unity_Skill_Slash_Templates.md) |
@@ -66,7 +66,7 @@ Unity 프로젝트는 일반 웹/앱과 달리 **C# 스크립트(`*.cs`)와 바�
 
 ## 4. 지금 내 상황별 빠른 진입점
 
-* **완전 처음 세팅할 때:** [01. 연동 가이드](./01_Unity_VSCode_Antigravity_Setup.md) → [02. 착수 · 프롬프트 · 메모리](./02_Project_Kickoff_Prompts_And_Memory.md)
+* **완전 처음 세팅할 때:** [01. Unity 연동 가이드 (VS Code · IDE · App)](./01_Unity_VSCode_Antigravity_Setup.md) → [02. 착수 · 프롬프트 · 메모리](./02_Project_Kickoff_Prompts_And_Memory.md)
 * **바로 프롬프트만 복사해서 쓰고 싶을 때:** [01. 상황별 치트시트](../02_Templates/01_Prompt_CheatSheet_By_Situation.md) · [02. 기본 슬래시 템플릿](../02_Templates/02_Core_Slash_Command_Templates.md)
 * **기존 프로젝트에 AI를 안전하게 붙일 때:** [04. AI 친화적 아키텍처](./04_AI_Friendly_Architecture_And_Skills.md) → [07. 주의점 총정리](./07_Cautions_And_Troubleshooting_Playbook.md)
 * **빌드·최적화·출시 전 최종 점검이 필요할 때:** [06. 데이터 · 감사 · 최적화 · 빌드 & 배포](./06_Data_Audit_Optimization_And_Release.md)
@@ -75,6 +75,6 @@ Unity 프로젝트는 일반 웹/앱과 달리 **C# 스크립트(`*.cs`)와 바�
 
 ## 🔗 다음 단계
 
-* [01. Unity · VS Code · Antigravity 연동 가이드 →](./01_Unity_VSCode_Antigravity_Setup.md)
+* [01. Unity 연동 가이드: VS Code · Antigravity IDE · Antigravity App →](./01_Unity_VSCode_Antigravity_Setup.md)
 * [02. AI 토큰 절약 실전 전략](../../AI-notes/02_Token_Optimization_Strategies.md)
 * [게임 개발 수명주기 & 직군 방법론 (엔진 무관)](../../game-development-methodology-notes/README.md)
